@@ -1,16 +1,23 @@
 class HelloController < ApplicationController
   def index
-    if request.post? then
+    if request.post?
       @title = "Result"
-      @msg = "you typed: #{params[:input1]}."
-      @value = params[:input1]
-      # POST後にリダイレクト（クエリパラメータで値を保持）
-      redirect_to action: :index, input1: params[:input1], title: @title, msg: @msg
+      @s1 = params[:s1]
+      if @s1
+        @msg = "you Selected: "
+        for val in params["s1"]
+          @msg += val + " "
+        end
+      else
+        @msg = "not selected..."
+      end
+      redirect_to action: :index, check1: @check1,
+        title: @title, msg: @msg
     else
       # パラメータがない場合はデフォルト値を設定
       @title = params[:title] || "index"
       @msg = params[:msg] || "type text..."
-      @value = params[:input1] || ""
+      @value = params[:check1] || false
     end
   end
 end
