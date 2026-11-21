@@ -1,8 +1,1 @@
-<h1 class="display-4"><%= @title %></h1>
 <p><%= @msg %></p>
-<%= form_with method: :post do |form| %>
-  <%= form.select :s1,
-  ["Windows", "macOs", "Linux"],
-  size:5, multiple:true, class:"form-control" %>
-  <%= form.submit "送信", class: "btn btn-primary" %>
-<% end %>
