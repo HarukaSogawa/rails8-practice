@@ -1,4 +1,6 @@
 class PeopleController < ApplicationController
+  layout "people"
+
   def index
     @msg = "Person data."
     @data = Person.all
@@ -36,6 +38,31 @@ class PeopleController < ApplicationController
     obj = Person.find(params[:id])
     obj.destroy
     redirect_to "/people/index"
+  end
+
+  def find
+    @people = []
+    @msg = "Please type search word..."
+
+    if request.post?
+      # パラメーターが空でないことを確認してからリダイレクト
+      if params[:find].present?
+        redirect_to action: :find, find: params[:find]
+      else
+        @msg = "Search word cannot be empty."
+      end
+    else
+      # GETリクエストで検索実行
+      if params[:find].present?
+        f = params[:find].split(",")
+        @people = Person.all.limit(f[0]).offset(f[1])
+        @msg = if @people.any?
+          "count = #{params[:find]}."
+        else
+          "No person found for '#{params[:find]}'."
+        end
+      end
+    end
   end
 
   def person_params
