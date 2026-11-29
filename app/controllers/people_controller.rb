@@ -18,7 +18,15 @@ class PeopleController < ApplicationController
 
   def create
     if request.post? then
-      Person.create(person_params)
+      @person = Person.new person_params
+      if @person.save then
+        flash[:notice] = "登録しました。"
+      else
+        @msg = "登録できませんでした。"
+        flash[:notice] = @msg
+        render :add, status: :unprocessable_entity
+        return
+      end
     end
     redirect_to "/people/index"
   end

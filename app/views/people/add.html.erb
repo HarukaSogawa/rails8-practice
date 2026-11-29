@@ -1,4 +1,16 @@
 <h1 class="display-4">People#add</h1>
+<% if flash[:notice] != nil %>
+  <div class="alert alert-info" role="alert">
+    <%= flash[:notice].html_safe %>
+  </div>
+<% end %>
+<% if @person.errors.any? %>
+<ul>
+  <% @person.errors.full_messages.each do |err| %>
+    <li><%= err %></li>
+  <% end %>
+</ul>
+<% end %>
 <p><%= @msg %></p>
 <%= form_with model:@person, url: people_add_path do |f| %>
   <div class="form-group">
